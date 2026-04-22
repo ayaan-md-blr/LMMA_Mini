@@ -2,3 +2,5 @@ fastapi
 uvicorn
 pydantic
 requests
+chromadb>=0.3.21
+sentence-transformers>=2.2.0
