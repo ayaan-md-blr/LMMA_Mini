@@ -17,3 +17,18 @@ class Stage2Request(BaseModel):
 class Stage2Response(BaseModel):
     validated_summary: str
     validated_points: List[str]
+
+
+class Stage3Request(BaseModel):
+    validated_points: List[str]
+
+
+class Stage3Response(BaseModel):
+    moderated_points: List[str]
+
+
+class PipelineResponse(BaseModel):
+    claims: List[str]
+    validated_summary: str
+    validated_points: List[str]
+    moderated_points: List[str]
