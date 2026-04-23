@@ -9,6 +9,7 @@ User Query:
 "{user_query}"
 
 Rules:
+- give the game name as part of the first claim given
 - Give EXACTLY 5 claims
 - Each claim must be 1-2 sentences
 - Do NOT say you lack information

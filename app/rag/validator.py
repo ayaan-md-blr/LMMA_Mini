@@ -126,9 +126,19 @@ IMPORTANT: Return ONLY valid JSON (no markdown, no backticks, no extra text):
             print("Calling Ollama for batch validation...")
             response_text = generate_response(prompt)
 
+            # Clean markdown code blocks if present
+            clean_response = response_text.strip()
+            if clean_response.startswith("```json"):
+                clean_response = clean_response[7:]  # Remove ```json
+            if clean_response.startswith("```"):
+                clean_response = clean_response[3:]  # Remove ```
+            if clean_response.endswith("```"):
+                clean_response = clean_response[:-3]  # Remove trailing ```
+            clean_response = clean_response.strip()
+
             # Parse JSON response
             print("Parsing validation response...")
-            parsed = json.loads(response_text)
+            parsed = json.loads(clean_response)
 
             validated_points = parsed.get("validated_points", claims)
             validated_summary = parsed.get("validated_summary", "")
